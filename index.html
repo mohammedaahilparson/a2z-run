@@ -1,0 +1,746 @@
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#10182B;
+  --ink-2:#26314A;
+  --paper:#EAEEF5;
+  --card:#FFFFFF;
+  --line:#C9D2E2;
+  --line-soft:#E2E8F2;
+  --mute:#66738C;
+  --signal:#3B3FCA;
+  --signal-soft:#EAEBFB;
+  --verdict:#0B7A55;
+  --verdict-soft:#E2F3EC;
+  --flag:#A81447;
+  --flag-soft:#FBE7EE;
+  --amber:#8A5A00;
+  --amber-soft:#FBF0DC;
+  --disp:'Space Grotesk','Trebuchet MS',sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono','SF Mono',Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+
+.a2z{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--paper);
+  background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+  background-size:28px 28px;
+  padding:20px 16px 64px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.a2z .wrap{max-width:1120px;margin:0 auto}
+
+.a2z button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.a2z input,.a2z select,.a2z textarea{font-family:inherit;font-size:13px;color:var(--ink)}
+.a2z :focus-visible{outline:2px solid var(--signal);outline-offset:2px;border-radius:2px}
+
+/* ---------- masthead ---------- */
+.a2z .mast{
+  background:var(--ink);color:#fff;border-radius:3px;
+  padding:22px 24px;margin-bottom:14px;position:relative;overflow:hidden;
+}
+.a2z .mast-eyebrow{
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#9AA7C4;display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap;
+}
+.a2z .live-dot{width:6px;height:6px;border-radius:50%;background:#FF4D6D;display:inline-block;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.a2z .mast-title{
+  font-family:var(--disp);font-weight:700;font-size:clamp(30px,6vw,46px);
+  letter-spacing:-.03em;line-height:1;margin:0 0 8px;
+}
+.a2z .mast-sub{color:#B6C1DA;font-size:13.5px;max-width:52ch;margin:0}
+.a2z .mast-date{
+  margin-top:16px;padding-top:14px;border-top:1px solid #2C3856;
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  font-family:var(--mono);font-size:11px;color:#9AA7C4;
+}
+.a2z .mast-date input{
+  background:#1B2540;border:1px solid #33405F;color:#fff;font-family:var(--mono);
+  font-size:11px;padding:4px 7px;border-radius:2px;
+}
+
+/* ---------- instruments ---------- */
+.a2z .gauges{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:3px;margin-bottom:14px;overflow:hidden}
+.a2z .gauge{background:var(--card);padding:12px 14px}
+.a2z .gauge-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+.a2z .gauge-v{font-family:var(--disp);font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1}
+.a2z .gauge-v small{font-size:12px;font-weight:500;color:var(--mute);letter-spacing:0}
+.a2z .gauge.hot .gauge-v{color:var(--flag)}
+.a2z .gauge.good .gauge-v{color:var(--verdict)}
+
+/* ---------- panels ---------- */
+.a2z .panel{background:var(--card);border:1px solid var(--line);border-radius:3px;margin-bottom:14px}
+.a2z .panel-head{
+  padding:13px 16px;border-bottom:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;
+}
+.a2z .panel-name{font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:-.01em}
+.a2z .panel-note{font-size:11.5px;color:var(--mute);font-family:var(--mono)}
+.a2z .panel-body{padding:16px}
+
+/* ---------- phase band ---------- */
+.a2z .band{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;padding:16px 16px 0}
+.a2z .tick{
+  height:44px;border-radius:2px;background:var(--line-soft);position:relative;
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;
+  font-family:var(--mono);font-size:9.5px;color:var(--mute);
+}
+.a2z .tick.p1{background:#DDE0FA}
+.a2z .tick.p2{background:#E6E2F6}
+.a2z .tick.p3{background:#E0EBF3}
+.a2z .tick.past{opacity:.42}
+.a2z .tick.now{background:var(--ink);color:#fff;box-shadow:0 0 0 2px var(--signal)}
+.a2z .band-legend{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:8px 16px 16px}
+.a2z .leg{font-size:11.5px;line-height:1.35}
+.a2z .leg b{display:block;font-family:var(--disp);font-size:12px;letter-spacing:-.01em}
+.a2z .leg span{color:var(--mute);font-size:10.5px}
+
+/* ---------- today ---------- */
+.a2z .blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.a2z .block{
+  border:1px solid var(--line);border-radius:3px;padding:13px 14px;text-align:left;
+  transition:background .12s,border-color .12s;background:var(--card);
+}
+.a2z .block:hover{border-color:var(--ink-2)}
+.a2z .block.on{background:var(--verdict-soft);border-color:var(--verdict)}
+.a2z .block-t{font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.a2z .block.on .block-t{color:var(--verdict)}
+.a2z .block-n{font-family:var(--disp);font-weight:600;font-size:14.5px;margin-bottom:2px}
+.a2z .block-d{font-size:11.5px;color:var(--mute);line-height:1.35}
+.a2z .block-mark{float:right;font-family:var(--mono);font-size:11px;color:var(--verdict);font-weight:600}
+
+/* ---------- topics ---------- */
+.a2z .phase-h{
+  font-family:var(--mono);font-size:10px;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--mute);padding:14px 0 8px;border-bottom:1px solid var(--line-soft);margin-bottom:2px;
+  display:flex;justify-content:space-between;gap:10px;
+}
+.a2z .phase-h:first-child{padding-top:0}
+.a2z .topic{
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--line-soft);
+}
+.a2z .topic:last-child{border-bottom:none}
+.a2z .t-name{font-family:var(--disp);font-weight:600;font-size:13.5px;letter-spacing:-.005em}
+.a2z .t-step{font-family:var(--mono);font-size:10px;color:var(--mute);font-weight:400;margin-left:6px}
+.a2z .t-note{font-size:11.5px;color:var(--mute);margin-top:2px;line-height:1.35}
+.a2z .t-bar{height:4px;background:var(--line-soft);border-radius:2px;margin-top:7px;overflow:hidden;max-width:340px}
+.a2z .t-fill{height:100%;background:var(--signal);border-radius:2px;transition:width .2s}
+.a2z .topic.full .t-fill{background:var(--verdict)}
+.a2z .t-ctl{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px}
+.a2z .t-ctl button{
+  width:26px;height:26px;border:1px solid var(--line);border-radius:2px;background:var(--card);
+  font-size:14px;line-height:1;color:var(--ink-2);
+}
+.a2z .t-ctl button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.a2z .t-count{min-width:58px;text-align:center;font-weight:600;font-size:12.5px}
+.a2z .t-count i{font-style:normal;color:var(--mute);font-weight:400}
+.a2z .topic.skim .t-name{color:var(--mute)}
+
+/* ---------- two column ---------- */
+.a2z .cols{display:grid;grid-template-columns:1.35fr 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.a2z .cols{grid-template-columns:1fr}}
+
+/* ---------- failed list (signature) ---------- */
+.a2z .miss{border:2px solid var(--ink)}
+.a2z .miss .panel-head{background:var(--ink);color:#fff;border-bottom:none}
+.a2z .miss .panel-note{color:#9AA7C4}
+.a2z .miss-entry{
+  border-left:3px solid var(--line);padding:0 0 0 12px;margin-bottom:14px;
+}
+.a2z .miss-entry.due{border-left-color:var(--flag)}
+.a2z .miss-entry.clear{border-left-color:var(--verdict);opacity:.55}
+.a2z .miss-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px}
+.a2z .miss-title{font-family:var(--mono);font-size:11.5px;font-weight:600}
+.a2z .miss-topic{font-family:var(--mono);font-size:9.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em}
+.a2z .miss-insight{font-family:var(--disp);font-size:14px;line-height:1.4;letter-spacing:-.01em;margin-bottom:6px}
+.a2z .miss-foot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--mute)}
+.a2z .pill{
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;
+  padding:2px 7px;border-radius:2px;font-weight:600;
+}
+.a2z .pill.due{background:var(--flag-soft);color:var(--flag)}
+.a2z .pill.ok{background:var(--verdict-soft);color:var(--verdict)}
+.a2z .pill.warn{background:var(--amber-soft);color:var(--amber)}
+.a2z .pill.info{background:var(--signal-soft);color:var(--signal)}
+
+/* ---------- forms ---------- */
+.a2z .form{display:grid;gap:7px;padding:12px;background:var(--paper);border-radius:3px;margin-bottom:14px}
+.a2z .form input,.a2z .form textarea,.a2z .form select{
+  width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:2px;background:var(--card);
+}
+.a2z .form textarea{resize:vertical;min-height:52px;line-height:1.4}
+.a2z .form-row{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.a2z .btn{
+  background:var(--ink);color:#fff;padding:8px 14px;border-radius:2px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;
+}
+.a2z .btn:hover{background:var(--signal)}
+.a2z .btn.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.a2z .btn.ghost:hover{background:var(--card);color:var(--ink);border-color:var(--ink)}
+.a2z .btn.tiny{padding:3px 8px;font-size:9.5px}
+
+/* ---------- logs ---------- */
+.a2z .row{padding:11px 0;border-bottom:1px solid var(--line-soft)}
+.a2z .row:last-child{border-bottom:none}
+.a2z .row-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:3px}
+.a2z .row-name{font-family:var(--disp);font-weight:600;font-size:13.5px}
+.a2z .row-date{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.a2z .row-line{font-size:12px;color:var(--ink-2);line-height:1.45}
+.a2z .row-line b{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500}
+
+/* ---------- checklist ---------- */
+.a2z .check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line-soft);width:100%;text-align:left}
+.a2z .check:last-child{border-bottom:none}
+.a2z .box{
+  width:15px;height:15px;border:1.5px solid var(--line);border-radius:2px;flex-shrink:0;margin-top:2px;
+  display:flex;align-items:center;justify-content:center;font-size:10px;color:#fff;font-family:var(--mono);
+}
+.a2z .check.on .box{background:var(--verdict);border-color:var(--verdict)}
+.a2z .check.on .check-t{text-decoration:line-through;color:var(--mute)}
+.a2z .check-t{font-size:13px;line-height:1.4}
+.a2z .check-d{font-size:11.5px;color:var(--mute);line-height:1.35;margin-top:1px}
+
+/* ---------- empty ---------- */
+.a2z .empty{
+  font-size:12.5px;color:var(--mute);padding:14px;background:var(--paper);
+  border-radius:3px;line-height:1.5;
+}
+.a2z .empty b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px;font-family:var(--disp)}
+
+.a2z .foot{
+  margin-top:22px;padding-top:14px;border-top:1px solid var(--line);
+  font-family:var(--mono);font-size:10.5px;color:var(--mute);
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.a2z .save{font-family:var(--mono);font-size:10px;color:var(--mute)}
+.a2z .save.err{color:var(--flag)}
+
+@media(prefers-reduced-motion:reduce){.a2z *{animation:none!important;transition:none!important}}
+@media(max-width:600px){
+  .a2z .band{grid-template-columns:repeat(6,1fr);gap:3px 3px}
+  .a2z .band-legend{grid-template-columns:1fr}
+  .a2z .form-row{grid-template-columns:1fr}
+}
+</style>
+
+<div class="a2z">
+<div class="wrap">
+
+  <div class="mast">
+    <div class="mast-eyebrow"><span class="live-dot"></span> Placement season live · 2027 batch · off-campus + campus</div>
+    <h1 class="mast-title">The A2Z Run</h1>
+    <p class="mast-sub">Striver's sheet, reordered by what online assessments actually test. Twelve weeks, three phases, front-loaded because the clock already started.</p>
+    <div class="mast-date">Day one <input type="date" id="startDate"> <span id="dayCount"></span></div>
+  </div>
+
+  <div class="gauges" id="gauges"></div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-name">Where you are</div>
+      <div class="panel-note" id="phaseNote"></div>
+    </div>
+    <div class="band" id="band"></div>
+    <div class="band-legend">
+      <div class="leg"><b>1 · High-frequency core</b><span>Arrays, hashing, two pointers, sliding window, binary search, strings. Most OA questions live here.</span></div>
+      <div class="leg"><b>2 · Second tier</b><span>Stacks, queues, linked lists, recursion, backtracking, first DP pass.</span></div>
+      <div class="leg"><b>3 · Graphs and trees</b><span>Graphs for OAs, trees for interview rounds. Heaps fold in.</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div class="panel-name">Today</div>
+      <div class="panel-note" id="todayNote"></div>
+    </div>
+    <div class="panel-body">
+      <div class="blocks" id="blocks"></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-name">Topics</div>
+          <div class="panel-note" id="topicNote"></div>
+        </div>
+        <div class="panel-body" id="topics"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-name">Benchmarks</div>
+          <div class="panel-note">honest self-check</div>
+        </div>
+        <div class="panel-body" id="benchmarks"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-name">System design</div>
+          <div class="panel-note">from December · 2 hrs a week</div>
+        </div>
+        <div class="panel-body" id="sysdesign"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="panel miss">
+        <div class="panel-head">
+          <div class="panel-name">The failed list</div>
+          <div class="panel-note" id="missNote"></div>
+        </div>
+        <div class="panel-body">
+          <div class="form">
+            <input id="mTitle" placeholder="Problem name">
+            <div class="form-row">
+              <input id="mTopic" placeholder="Topic">
+              <select id="mGap">
+                <option value="3">Re-solve in 3 days</option>
+                <option value="4" selected>Re-solve in 4 days</option>
+                <option value="7">Re-solve in 7 days</option>
+              </select>
+            </div>
+            <textarea id="mInsight" placeholder="The insight you didn't have. Not the code — the thing you'd need to see next time."></textarea>
+            <button class="btn" id="mAdd">Log the miss</button>
+          </div>
+          <div id="missList"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-name">Contests</div>
+          <div class="panel-note">one a week, no exceptions</div>
+        </div>
+        <div class="panel-body">
+          <div class="form">
+            <div class="form-row">
+              <input id="cDate" type="date">
+              <input id="cName" placeholder="Weekly 000 / Biweekly">
+            </div>
+            <div class="form-row">
+              <input id="cSolved" type="number" min="0" placeholder="Solved">
+              <input id="cRating" type="number" placeholder="Rating after">
+            </div>
+            <input id="cNote" placeholder="What broke? (optional)">
+            <button class="btn" id="cAdd">Log contest</button>
+          </div>
+          <div id="contestList"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-name">OA log</div>
+          <div class="panel-note">calibration, not judgment</div>
+        </div>
+        <div class="panel-body">
+          <div class="form">
+            <div class="form-row">
+              <input id="oCo" placeholder="Company">
+              <input id="oDate" type="date">
+            </div>
+            <input id="oTopics" placeholder="What came up">
+            <input id="oBlocked" placeholder="What you couldn't solve">
+            <div class="form-row">
+              <input id="oProgress" placeholder="How far you got">
+              <select id="oOutcome">
+                <option value="waiting">Waiting</option>
+                <option value="cleared">Cleared</option>
+                <option value="no">No callback</option>
+              </select>
+            </div>
+            <label style="display:flex;gap:7px;align-items:center;font-size:11.5px;color:var(--mute)">
+              <input type="checkbox" id="oPrep" style="width:auto"> Did the 45-min tagged-questions pass first
+            </label>
+            <button class="btn" id="oAdd">Log OA</button>
+          </div>
+          <div id="oaList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <span id="saveState" class="save">Loading…</span>
+    <span style="display:flex;gap:7px;flex-wrap:wrap">
+      <button class="btn ghost tiny" id="exp">Back up</button>
+      <button class="btn ghost tiny" id="imp">Restore</button>
+      <button class="btn ghost tiny" id="reset">Clear everything</button>
+    </span>
+  </div>
+  <input type="file" id="impFile" accept=".json" style="display:none">
+
+</div>
+</div>
+
+<script>
+(function(){
+  const KEY='a2z-run-state-v1';
+  const $=id=>document.getElementById(id);
+  const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+  const today=()=>iso(new Date());
+  const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+  const addDays=(s,n)=>{const d=new Date(s);d.setDate(d.getDate()+n);return iso(d)};
+  const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const uid=()=>Math.random().toString(36).slice(2,9);
+
+  const TOPICS=[
+    {p:1,id:'arrays',n:'Arrays',s:'Step 3',t:40,note:'Easy through hard. The single biggest block — do not rush it.'},
+    {p:1,id:'hash',n:'Hashing',s:'Step 2',t:8,note:'Small, but it underpins half of everything after.'},
+    {p:1,id:'tpsw',n:'Two pointers & sliding window',s:'Step 10',t:12,note:'Pattern-dense. Learn to spot the trigger, not the template.'},
+    {p:1,id:'bsearch',n:'Binary search',s:'Step 4',t:32,note:'1D, 2D, and on answers. "Search on answer space" is the OA favourite.'},
+    {p:1,id:'strings',n:'Strings (basic)',s:'Step 5',t:15,note:'Hard strings can wait. These cannot.'},
+
+    {p:2,id:'stack',n:'Stack & queue',s:'Step 9',t:30,note:'Monotonic stack is the part that shows up.'},
+    {p:2,id:'ll',n:'Linked list',s:'Step 6',t:31,note:'Mechanical once the pointer patterns land. Grind it fast.'},
+    {p:2,id:'rec',n:'Recursion & backtracking',s:'Step 7',t:25,note:'Do this before DP. DP is unreadable without it.'},
+    {p:2,id:'dp1',n:'DP — first pass',s:'Step 16',t:30,note:'1D, 2D grid, subsequences only. You will come back.'},
+
+    {p:3,id:'graphs',n:'Graphs',s:'Step 15',t:54,note:'Traversals, topo sort, shortest paths, DSU. Long block.'},
+    {p:3,id:'trees',n:'Binary trees',s:'Step 13',t:39,note:'Traversals first, then the views and LCA family.'},
+    {p:3,id:'bst',n:'Binary search trees',s:'Step 14',t:16,note:'Short after trees. Mostly one idea applied repeatedly.'},
+    {p:3,id:'heap',n:'Heaps & priority queue',s:'Step 11',t:17,note:'Top-K and merge patterns are the ones that recur.'},
+
+    {p:4,id:'basics',n:'Basics & patterns',s:'Step 1',t:3,skim:1,note:'Do three pattern problems. Move on. This section is a time sink.'},
+    {p:4,id:'sorting',n:'Sorting algorithms',s:'Step 2',t:7,skim:1,note:'Implement each once by hand, understand the complexity, leave.'},
+    {p:4,id:'bits',n:'Bit manipulation',s:'Step 8',t:10,skim:1,note:'Cheap to learn, occasionally decisive.'},
+    {p:4,id:'greedy',n:'Greedy',s:'Step 12',t:16,skim:1,note:'Low OA frequency but easy points when it appears.'},
+    {p:4,id:'tries',n:'Tries & hard strings',s:'Steps 17–18',t:12,skim:1,note:'Only if a specific company is known to ask.'}
+  ];
+
+  const PHASES={
+    1:{n:'High-frequency core',w:'Weeks 1–4'},
+    2:{n:'Second tier',w:'Weeks 5–8'},
+    3:{n:'Graphs & trees',w:'Weeks 9–12'},
+    4:{n:'Skim / on demand',w:'Slot into gaps'}
+  };
+
+  const BENCH=[
+    {id:'b1',t:'A medium in 35 minutes, no hints, most of the time',d:'Target: October. This matters more than problem count.'},
+    {id:'b2',t:'Two mediums in 90 minutes under contest conditions',d:'Target: December. This is the actual shape of most OAs.'},
+    {id:'b3',t:'Contest rating moving in the right direction',d:'Direction beats absolute number. Four contests before you read the trend.'},
+    {id:'b4',t:'Explain any solved problem out loud in three minutes',d:'Interview rounds test narration, not just the answer.'},
+    {id:'b5',t:'Failed list re-solved end to end without the editorial',d:'If this holds, retention is working.'}
+  ];
+
+  const SD=[
+    {id:'s1',t:'OOP fundamentals + SOLID in C++ or Java',d:'The foundation every LLD round assumes.'},
+    {id:'s2',t:'LLD: parking lot',d:'Write actual code, not diagrams.'},
+    {id:'s3',t:'LLD: elevator system',d:''},
+    {id:'s4',t:'LLD: Splitwise',d:''},
+    {id:'s5',t:'LLD: rate limiter',d:''},
+    {id:'s6',t:'LLD: BookMyShow',d:''},
+    {id:'s7',t:'HLD vocabulary — 15 minutes of sensible talk',d:'Load balancers, caching, replication vs sharding, CAP, message queues.'},
+    {id:'s8',t:'Mini HDFS: defend the design decisions',d:'Why 2 MB chunks. What happens when a Datanode dies mid-write. Why hash-verify on download. You already built this — an hour here beats a month of HLD videos.'}
+  ];
+
+  let S=null, mem=false;
+
+  function blank(){
+    const t={}; TOPICS.forEach(x=>t[x.id]={solved:0});
+    return {startDate:today(),topics:t,history:{},failed:[],contests:[],oas:[],bench:{},sd:{}};
+  }
+
+  function load(){
+    try{
+      const raw=localStorage.getItem(KEY);
+      S=raw?JSON.parse(raw):blank();
+      const b=blank(); S={...b,...S,topics:{...b.topics,...(S.topics||{})}};
+      note(raw?'Saved on this device':'Starting fresh');
+    }catch(e){ S=blank(); mem=true; note('Not saving — private mode?',true); }
+    render();
+  }
+
+  let saveTimer=null;
+  function save(){
+    if(mem){ note('Not saving — private mode?',true); return; }
+    note('Saving…');
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(()=>{
+      try{
+        localStorage.setItem(KEY,JSON.stringify(S));
+        note('Saved '+new Date().toLocaleTimeString());
+      }catch(e){ mem=true; note('Not saving — storage full or blocked',true); }
+    },350);
+  }
+  function note(t,err){ const n=$('saveState'); n.textContent=t; n.className='save'+(err?' err':''); }
+
+  /* ---------- derived ---------- */
+  const dayNum=()=>Math.max(1,days(S.startDate,today())+1);
+  const weekNum=()=>Math.max(1,Math.ceil(dayNum()/7));
+  const solvedTotal=()=>TOPICS.reduce((a,x)=>a+(S.topics[x.id]?.solved||0),0);
+  const targetTotal=()=>TOPICS.filter(x=>!x.skim).reduce((a,x)=>a+x.t,0);
+  const dueMisses=()=>S.failed.filter(f=>!f.clear&&f.next<=today()).length;
+
+  function streak(){
+    let n=0,d=today(),first=true;
+    for(let i=0;i<400;i++){
+      const h=S.history[d];
+      if(h&&h.problems) n++;
+      else if(!first) break;
+      first=false;
+      d=addDays(d,-1);
+    }
+    return n;
+  }
+
+  function weekContests(){
+    const cut=addDays(today(),-7);
+    return S.contests.filter(c=>c.date>=cut).length;
+  }
+
+  /* ---------- render ---------- */
+  function render(){
+    renderGauges(); renderBand(); renderToday(); renderTopics();
+    renderChecks('benchmarks',BENCH,'bench'); renderChecks('sysdesign',SD,'sd');
+    renderMisses(); renderContests(); renderOAs();
+    $('startDate').value=S.startDate;
+    $('dayCount').textContent='· day '+dayNum()+' · week '+weekNum()+' of 12';
+  }
+
+  function renderGauges(){
+    const st=streak(), due=dueMisses(), wc=weekContests();
+    const g=[
+      {k:'Problems logged',v:solvedTotal(),s:'/ '+targetTotal()},
+      {k:'Streak',v:st,s:st===1?'day':'days',cls:st>=5?'good':st===0?'hot':''},
+      {k:'Due to re-solve',v:due,s:due===1?'problem':'problems',cls:due>0?'hot':'good'},
+      {k:'Contests',v:S.contests.length,s:wc?'· 1 this week':'· none in 7 days',cls:wc?'good':'hot'},
+      {k:'OAs taken',v:S.oas.length,s:''},
+      {k:'Misses on file',v:S.failed.length,s:''}
+    ];
+    $('gauges').innerHTML=g.map(x=>`<div class="gauge ${x.cls||''}">
+      <div class="gauge-k">${x.k}</div>
+      <div class="gauge-v">${x.v}${x.s?' <small>'+esc(x.s)+'</small>':''}</div></div>`).join('');
+  }
+
+  function renderBand(){
+    const w=weekNum();
+    let h='';
+    for(let i=1;i<=12;i++){
+      const p=i<=4?1:i<=8?2:3;
+      const cls=i===w?'now':i<w?'p'+p+' past':'p'+p;
+      h+=`<div class="tick ${cls}">${i}</div>`;
+    }
+    $('band').innerHTML=h;
+    const p=w<=4?1:w<=8?2:w<=12?3:3;
+    $('phaseNote').textContent=w>12?'Past week 12 — you are in maintenance and company-specific mode':'Phase '+p+' · '+PHASES[p].n;
+  }
+
+  function renderToday(){
+    const d=today(), h=S.history[d]||{};
+    const B=[
+      {k:'concept',t:'30 min',n:'Learn the concept',d:'One idea. Read or watch, then close it and restate it.'},
+      {k:'problems',t:'90 min',n:'New problems',d:'From the current phase. Timer visible.'},
+      {k:'resolve',t:'30 min',n:'Re-solve',d:'From the failed list, 3–4 days old. This is the block people cut first.'}
+    ];
+    $('blocks').innerHTML=B.map(b=>`<button class="block ${h[b.k]?'on':''}" data-b="${b.k}">
+      ${h[b.k]?'<span class="block-mark">done</span>':''}
+      <div class="block-t">${b.t}</div>
+      <div class="block-n">${b.n}</div>
+      <div class="block-d">${b.d}</div></button>`).join('');
+    const n=B.filter(b=>h[b.k]).length;
+    $('todayNote').textContent=n===3?'all three done · '+new Date().toDateString():n+' of 3 · '+new Date().toDateString();
+    document.querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>{
+      const d=today(); S.history[d]=S.history[d]||{};
+      S.history[d][el.dataset.b]=!S.history[d][el.dataset.b];
+      save(); renderToday(); renderGauges();
+    });
+  }
+
+  function renderTopics(){
+    let h='',last=null;
+    TOPICS.forEach(t=>{
+      if(t.p!==last){
+        last=t.p;
+        h+=`<div class="phase-h"><span>Phase ${t.p===4?'—':t.p} · ${PHASES[t.p].n}</span><span>${PHASES[t.p].w}</span></div>`;
+      }
+      const s=S.topics[t.id]?.solved||0, pct=Math.min(100,Math.round(s/t.t*100));
+      h+=`<div class="topic ${pct>=100?'full':''} ${t.skim?'skim':''}">
+        <div>
+          <div class="t-name">${t.n}<span class="t-step">${t.s}</span></div>
+          <div class="t-note">${t.note}</div>
+          <div class="t-bar"><div class="t-fill" style="width:${pct}%"></div></div>
+        </div>
+        <div class="t-ctl">
+          <button data-t="${t.id}" data-d="-1">−</button>
+          <span class="t-count">${s}<i>/${t.t}</i></span>
+          <button data-t="${t.id}" data-d="1">+</button>
+        </div></div>`;
+    });
+    $('topics').innerHTML=h;
+    const done=TOPICS.filter(t=>!t.skim&&(S.topics[t.id]?.solved||0)>=t.t).length;
+    $('topicNote').textContent=done+' of '+TOPICS.filter(t=>!t.skim).length+' core blocks complete';
+    document.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>{
+      const o=S.topics[el.dataset.t];
+      o.solved=Math.max(0,o.solved+ +el.dataset.d);
+      save(); renderTopics(); renderGauges();
+    });
+  }
+
+  function renderChecks(target,list,key){
+    $(target).innerHTML=list.map(x=>`<button class="check ${S[key][x.id]?'on':''}" data-c="${key}:${x.id}">
+      <span class="box">${S[key][x.id]?'✓':''}</span>
+      <span><span class="check-t">${x.t}</span>${x.d?'<span class="check-d">'+x.d+'</span>':''}</span>
+    </button>`).join('');
+    document.querySelectorAll('[data-c]').forEach(el=>el.onclick=()=>{
+      const [k,id]=el.dataset.c.split(':');
+      S[k][id]=!S[k][id]; save(); renderChecks('benchmarks',BENCH,'bench'); renderChecks('sysdesign',SD,'sd');
+    });
+  }
+
+  function renderMisses(){
+    const due=dueMisses();
+    $('missNote').textContent=due?due+' due now':S.failed.length?'nothing due':'empty';
+    if(!S.failed.length){
+      $('missList').innerHTML=`<div class="empty"><b>Start here after your next editorial.</b>
+        Every problem you needed help on goes in this list — with one line on the insight you were missing, not the code.
+        Re-solve from it weekly. By November this is worth more than the sheet.</div>`;
+      return;
+    }
+    const sorted=[...S.failed].sort((a,b)=>(a.clear?1:0)-(b.clear?1:0)||a.next.localeCompare(b.next));
+    $('missList').innerHTML=sorted.map(f=>{
+      const isDue=!f.clear&&f.next<=today();
+      const late=days(f.next,today());
+      return `<div class="miss-entry ${f.clear?'clear':isDue?'due':''}">
+        <div class="miss-top">
+          <span class="miss-title">${esc(f.title)}</span>
+          <span class="miss-topic">${esc(f.topic)}</span>
+        </div>
+        <div class="miss-insight">${esc(f.insight)}</div>
+        <div class="miss-foot">
+          ${f.clear?'<span class="pill ok">re-solved</span>'
+            :isDue?`<span class="pill due">${late>0?'due '+late+'d ago':'due today'}</span>`
+            :`<span class="pill info">due ${f.next}</span>`}
+          <span>logged ${f.date} · ${f.reps||0} reps</span>
+          ${f.clear?'':`<button class="btn tiny" data-mr="${f.id}">Re-solved it</button>`}
+          <button class="btn ghost tiny" data-mx="${f.id}">Remove</button>
+        </div></div>`;
+    }).join('');
+    document.querySelectorAll('[data-mr]').forEach(el=>el.onclick=()=>{
+      const f=S.failed.find(x=>x.id===el.dataset.mr);
+      f.reps=(f.reps||0)+1;
+      if(f.reps>=2) f.clear=true; else f.next=addDays(today(),7);
+      save(); renderMisses(); renderGauges();
+    });
+    document.querySelectorAll('[data-mx]').forEach(el=>el.onclick=()=>{
+      S.failed=S.failed.filter(x=>x.id!==el.dataset.mx); save(); renderMisses(); renderGauges();
+    });
+  }
+
+  function renderContests(){
+    if(!S.contests.length){
+      $('contestList').innerHTML=`<div class="empty"><b>Enter one this week.</b>
+        You will do badly for the first month. That is the point — nothing else simulates an unfamiliar
+        problem with a clock running, which is exactly what breaks people in OAs.</div>`;
+      return;
+    }
+    $('contestList').innerHTML=[...S.contests].sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`
+      <div class="row">
+        <div class="row-top"><span class="row-name">${esc(c.name||'Contest')}</span><span class="row-date">${c.date}</span></div>
+        <div class="row-line"><b>solved</b> ${c.solved||0}${c.rating?' · <b>rating</b> '+esc(c.rating):''}</div>
+        ${c.note?`<div class="row-line" style="color:var(--mute);margin-top:2px">${esc(c.note)}</div>`:''}
+        <div style="margin-top:6px"><button class="btn ghost tiny" data-cx="${c.id}">Remove</button></div>
+      </div>`).join('');
+    document.querySelectorAll('[data-cx]').forEach(el=>el.onclick=()=>{
+      S.contests=S.contests.filter(x=>x.id!==el.dataset.cx); save(); renderContests(); renderGauges();
+    });
+  }
+
+  function renderOAs(){
+    if(!S.oas.length){
+      $('oaList').innerHTML=`<div class="empty"><b>Log every one, cleared or not.</b>
+        The ones you fail tell you exactly which topic bucket is weak. After three or four you will have a better
+        map of what to prioritise than any generic sheet ordering.</div>`;
+      return;
+    }
+    const P={waiting:['warn','waiting'],cleared:['ok','cleared'],no:['due','no callback']};
+    $('oaList').innerHTML=[...S.oas].sort((a,b)=>b.date.localeCompare(a.date)).map(o=>`
+      <div class="row">
+        <div class="row-top"><span class="row-name">${esc(o.co)}</span><span class="row-date">${o.date}</span></div>
+        <div class="row-line" style="margin-bottom:4px">
+          <span class="pill ${P[o.outcome][0]}">${P[o.outcome][1]}</span>
+          ${o.prep?'<span class="pill info">prepped</span>':'<span class="pill warn">no tagged pass</span>'}
+        </div>
+        ${o.topics?`<div class="row-line"><b>came up</b> ${esc(o.topics)}</div>`:''}
+        ${o.blocked?`<div class="row-line"><b>blocked on</b> ${esc(o.blocked)}</div>`:''}
+        ${o.progress?`<div class="row-line"><b>got to</b> ${esc(o.progress)}</div>`:''}
+        <div style="margin-top:6px"><button class="btn ghost tiny" data-ox="${o.id}">Remove</button></div>
+      </div>`).join('');
+    document.querySelectorAll('[data-ox]').forEach(el=>el.onclick=()=>{
+      S.oas=S.oas.filter(x=>x.id!==el.dataset.ox); save(); renderOAs(); renderGauges();
+    });
+  }
+
+  /* ---------- events ---------- */
+  $('mAdd').onclick=()=>{
+    const t=$('mTitle').value.trim(), i=$('mInsight').value.trim();
+    if(!t||!i){ $('mTitle').focus(); return; }
+    S.failed.unshift({id:uid(),title:t,topic:$('mTopic').value.trim()||'—',insight:i,
+      date:today(),next:addDays(today(),+$('mGap').value),reps:0,clear:false});
+    $('mTitle').value='';$('mTopic').value='';$('mInsight').value='';
+    save(); renderMisses(); renderGauges();
+  };
+
+  $('cAdd').onclick=()=>{
+    S.contests.unshift({id:uid(),date:$('cDate').value||today(),name:$('cName').value.trim(),
+      solved:$('cSolved').value,rating:$('cRating').value,note:$('cNote').value.trim()});
+    ['cName','cSolved','cRating','cNote'].forEach(x=>$(x).value='');
+    save(); renderContests(); renderGauges();
+  };
+
+  $('oAdd').onclick=()=>{
+    const c=$('oCo').value.trim(); if(!c){ $('oCo').focus(); return; }
+    S.oas.unshift({id:uid(),co:c,date:$('oDate').value||today(),topics:$('oTopics').value.trim(),
+      blocked:$('oBlocked').value.trim(),progress:$('oProgress').value.trim(),
+      outcome:$('oOutcome').value,prep:$('oPrep').checked});
+    ['oCo','oTopics','oBlocked','oProgress'].forEach(x=>$(x).value=''); $('oPrep').checked=false;
+    save(); renderOAs(); renderGauges();
+  };
+
+  $('startDate').onchange=e=>{ S.startDate=e.target.value||today(); save(); render(); };
+
+  $('exp').onclick=()=>{
+    const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+    const a=document.createElement('a');
+    a.href=URL.createObjectURL(b);
+    a.download='a2z-run-'+today()+'.json';
+    a.click(); URL.revokeObjectURL(a.href);
+    note('Backed up '+today());
+  };
+
+  $('imp').onclick=()=>$('impFile').click();
+  $('impFile').onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    const r=new FileReader();
+    r.onload=()=>{
+      try{
+        const d=JSON.parse(r.result);
+        if(!d.topics) throw 0;
+        const b=blank(); S={...b,...d,topics:{...b.topics,...d.topics}};
+        save(); render(); note('Restored from '+f.name);
+      }catch(err){ note('That file is not a backup from here',true); }
+    };
+    r.readAsText(f); e.target.value='';
+  };
+
+  $('reset').onclick=()=>{
+    if(!confirm('This wipes every logged problem, miss, contest and OA. There is no undo.')) return;
+    S=blank(); save(); render();
+  };
+
+  $('cDate').value=today(); $('oDate').value=today();
+  load();
+})();
+</script>
